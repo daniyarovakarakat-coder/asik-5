@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignment 5 – Forms & Validation</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f9f9f9;
+      padding-top: 40px;
+    }
+    .container {
+      max-width: 700px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 class="text-center mb-4">Assignment 5: Forms and Validation</h1>
+
+  <!-- PART 1: Basic HTML Form -->
+  <section class="mb-5">
+    <h3>Task 0: Simple Contact Form</h3>
+    <form id="basicForm">
+      <div class="mb-3">
+        <label for="name" class="form-label">Name:</label>
+        <input type="text" id="name" name="name" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email:</label>
+        <input type="email" id="email" name="email" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="message" class="form-label">Message:</label>
+        <textarea id="message" name="message" class="form-control" rows="3" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </section>
+
+  <!-- PART 2: Bootstrap Validation Form -->
+  <section class="mb-5">
+    <h3>Task 3: Bootstrap Validation Example</h3>
+    <form class="row g-3 needs-validation" novalidate>
+      <div class="col-md-6">
+        <label for="validationName" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="validationName" required>
+        <div class="invalid-feedback">Name is required.</div>
+        <div class="valid-feedback">Looks good!</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="validationEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="validationEmail" required>
+        <div class="invalid-feedback">Please enter a valid email.</div>
+        <div class="valid-feedback">Looks good!</div>
+      </div>
+
+      <div class="col-12">
+        <button class="btn btn-success" type="submit">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- PART 3: Registration Form -->
+  <section>
+    <h3>Task 4: Registration Form</h3>
+    <form id="registrationForm" class="row g-3 needs-validation" novalidate>
+      <div class="col-md-6">
+        <label for="firstName" class="form-label">First Name</label>
+        <input type="text" class="form-control" id="firstName" required>
+        <div class="invalid-feedback">Please provide your first name.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="lastName" class="form-label">Last Name</label>
+        <input type="text" class="form-control" id="lastName" required>
+        <div class="invalid-feedback">Please provide your last name.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="regEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="regEmail" required>
+        <div class="invalid-feedback">Valid email is required.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" minlength="6" required>
+        <div class="invalid-feedback">Password must be at least 6 characters long.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="confirmPassword" required>
+        <div class="invalid-feedback">Passwords must match.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label d-block">Gender</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="male" value="Male" required>
+          <label class="form-check-label" for="male">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="female" value="Female">
+          <label class="form-check-label" for="female">Female</label>
+        </div>
+        <div class="invalid-feedback d-block">Please select your gender.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label d-block">Hobbies</label>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="hobby1">
+          <label class="form-check-label" for="hobby1">Reading</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="hobby2">
+          <label class="form-check-label" for="hobby2">Traveling</label>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="country" class="form-label">Country</label>
+        <select class="form-select" id="country" required>
+          <option value="">Choose...</option>
+          <option>Kazakhstan</option>
+          <option>USA</option>
+          <option>Germany</option>
+          <option>Japan</option>
+        </select>
+        <div class="invalid-feedback">Please select your country.</div>
+      </div>
+
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <button type="reset" class="btn btn-secondary">Reset</button>
+      </div>
+    </form>
+  </section>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Bootstrap validation
+  (function () {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        const pass = document.getElementById('password')
+        const confirm = document.getElementById('confirmPassword')
+        if (pass && confirm && pass.value !== confirm.value) {
+          confirm.setCustomValidity('Passwords do not match')
+        } else if (confirm) {
+          confirm.setCustomValidity('')
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>
+
+</body>
+</html>
